@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script>
+/* F68：首帧就把系统栏高度写进 CSS 变量，避免内容先顶上状态栏再回弹（原生侧同步桥调用） */
+(function () {
+  try {
+    var A = window.AndroidNative;
+    if (!A || !A.insetsPx) return;
+    var v = String(A.insetsPx()).split(',');
+    var r = document.documentElement;
+    r.style.setProperty('--sat', (parseFloat(v[0]) || 0) + 'px');
+    r.style.setProperty('--sab', (parseFloat(v[1]) || 0) + 'px');
+  } catch (e) {}
+})();
+</script>
+<meta name="theme-color" content="#2f6fed">
+<title>报表匠</title>
+<style>
+/*@INJECT_CSS@*/
+</style>
+<script src="core/rws-core.js"></script>
+<script src="ocr/ort.wasm.min.js"></script>
+<script>window.RWS_VER='v0.0.0';
+/* 启动异常兜底：脚本加载/执行失败导致 #app 空白时，直接在页面上显示原因（防白屏无从排查） */
+/* 4.0.70: 诊断条已整体移除（不再在屏幕下方画诊断条） */
+window.addEventListener('error', function (ev) {
+  try {
+    var a = document.getElementById('app');
+    if (a && a.childNodes.length) return;
+    var t = (ev && ev.target && ev.target.tagName)
+      ? ('资源加载失败: ' + (ev.target.src || ev.target.href))
+      : ('脚本异常: ' + (ev.message || ev.error) + ' @' + String(ev.filename || '').split('/').pop() + ':' + ev.lineno);
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;background:#fff;color:#c00;font:12px/1.6 monospace;padding:10px;white-space:pre-wrap;border-bottom:1px solid #f3c';
+    d.textContent = '启动失败 · ' + t;
+    (document.body || document.documentElement).appendChild(d);
+  } catch (x) {}
+}, true);</script>
+<script>/* F22 检测：f22.css 的 link 由构建脚本注入，可能晚于本脚本解析，故做惰性 + DOMContentLoaded 补算 */
+window.IS_F22=!!document.querySelector('link[href*="f22"]');
+document.addEventListener('DOMContentLoaded',function(){
+  if(!window.IS_F22){window.IS_F22=!!document.querySelector('link[href*="f22"]');}
+});</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="asheet" role="dialog" aria-modal="true" aria-label="选择面板"></div>
+<div id="dlg" role="dialog" aria-modal="true" aria-label="对话框"></div>
+<div id="printRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<style id="pageCss"></style>
+<input id="fileJson" type="file" accept=".json,application/json" hidden>
+<input id="fileLogo" type="file" accept="image/*" hidden>
+
+<script src="html2canvas.min.js"></script>
+<script>
+/*@INJECT_JS@*/
+</script>
+</body>
+</html>

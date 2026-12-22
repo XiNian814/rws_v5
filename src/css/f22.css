@@ -1,0 +1,57 @@
+/* ============================================================
+ * f22.css —— F22 小屏 / 低配分支（640×960 设备，dp≈360）
+ * 仅当 APK 打包了 f22.css 且 index.html 引入时生效
+ * 策略：覆盖主样式表，字号 -1、触控区加大、多列改单列、动效关闭
+ * ============================================================ */
+
+/* 1. 版心与小屏排版 */
+body{font-size:13.5px;}
+body>*:not(#printRoot){max-width:100%;}
+.ph{padding:14px 12px 10px;}
+.ph h1{font-size:20px;letter-spacing:.3px;}
+.ph-sub{font-size:11.5px;}
+.appbar{padding:12px 12px 8px;}
+.appbar .tt{font-size:15.5px;}
+.brand b{font-size:17px;}
+.logo-badge{width:34px;height:34px;border-radius:11px;font-size:15px;}
+
+/* 2. 触控区加大（手持终端戴手套操作） */
+.btn{min-height:44px;padding:12px 14px;}
+.btn.sm{min-height:38px;padding:9px 11px;}
+.icon-btn{width:40px;height:40px;}
+.cell{min-height:52px;}
+.cell-in{font-size:14px;}
+
+/* 3. 多列改单列，避免挤压 */
+.tiles{grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.grid3{grid-template-columns:1fr 1fr;}
+.view-acts .btn{flex:1 1 100%;}
+
+/* 4. 卡片与页头收紧 */
+.hero{padding:14px 12px 12px;border-radius:12px;}
+.hero-stats b{font-size:20px;}
+.tile{padding:10px;border-radius:12px;}
+.sec,.ap-card,.cellgrp{margin-left:12px;margin-right:12px;}
+.group-t{margin:16px 12px 8px;}
+.empty-note{margin:10px 12px;padding:22px 10px;}
+
+/* 5. 底部导航 */
+.tabbar{max-width:100%;height:calc(52px + env(safe-area-inset-bottom));}
+.tb-item{font-size:10.5px;gap:1px;}
+.tb-item .ic{width:20px;height:20px;}
+.page{padding-bottom:76px;}
+
+/* 6. 预览 / 表格：允许横向滚动，不撑破版心 */
+.paper-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.pv{max-width:100%;}
+table{max-width:100%;}
+
+/* 7. 低配：关阴影（降 GPU 负载）
+   4.0.63 起摘掉全局 animation/transition 归零：
+   它会把弹层（#asheet / #dlg）的入场动画一并打死，小屏机上出现“点导出完全没反应”。 */
+.hero{box-shadow:none;}
+.logo-badge{box-shadow:none;}
+
+/* F11 长列表窗口化已于 4.0.63 移除：
+   content-visibility:auto 附带 contain:paint，会把内部的定位弹层/浮层裁剪掉，
+   表现为“点了没反应/弹窗不出来”。性能交给系统即可。 */

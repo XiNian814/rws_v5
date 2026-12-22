@@ -1,0 +1,43 @@
+/* ============ 主题（对齐物料管理系统） ============ */
+:root{
+  --bg:#f4f6fa; --card:#fff; --line:#e6ebf2; --line2:#eef1f5;
+  --ink:#0F172A; --sub:#475569; --mut:#5b6b82;
+  --pri:#334155; --pri-d:#1e293b; --blue:#2563eb; --teal:#0d9488;
+  --ok:#059669; --warn:#d97706; --err:#dc2626;
+  --r:14px; --r-sm:10px;
+  --fs-xs:12px; --fs-sm:13px; --fs-base:15px;
+  --t1:.12s; --t2:.2s; --t3:.28s; --ease:cubic-bezier(.2,0,0,1);
+  --sh:0 1px 2px rgba(15,23,42,.05);
+  --sh-l:0 10px 24px -12px rgba(15,23,42,.35);
+  --soft:#f1f5f9;
+  --glass:rgba(255,255,255,.72); --glass-hi:rgba(255,255,255,.65); --glass-line:rgba(15,23,42,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F172A; --card:#1B2433; --line:#273244; --line2:#263243;
+    --ink:#e2e8f0; --sub:#cbd5e1; --mut:#94a3b8; --soft:#232e3f;
+    --pri:#3b4d66; --pri-d:#28364a;
+    --blue:#7cb0ff; --teal:#5eead4; --ok:#4ade80; --warn:#fbbf24; --err:#f87171;
+    --sh:0 1px 2px rgba(0,0,0,.3);
+    --sh-l:0 10px 24px -12px rgba(0,0,0,.55);
+    --glass:rgba(18,26,40,.72); --glass-hi:rgba(255,255,255,.06); --glass-line:rgba(255,255,255,.10);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  font-size:var(--fs-base); line-height:1.6;
+  padding-top:var(--sat,0px);
+}
+body>*:not(#printRoot){max-width:412px;margin:0 auto}
+a{color:var(--blue);text-decoration:none}
+button{font-family:inherit;cursor:pointer;transition:transform .08s ease,opacity .08s ease}
+button:active,.btn:active{transform:scale(.97);opacity:.85}
+.ic{width:18px;height:18px;display:inline-block;vertical-align:-3px;flex:none}
+/* 减弱动效：系统开启「减少动态效果」时关闭过渡与动画 */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
